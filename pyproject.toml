@@ -135,12 +135,13 @@ DJANGO_SETTINGS_MODULE = 'example.settings'
 # wheel, so the repo root has to be put on sys.path explicitly for
 # `example.settings` to import.
 pythonpath = ['.']
-testpaths = ['example']
+testpaths = ['tags_input', 'example']
 python_files = ['tests.py', 'test_*.py', '*_tests.py']
 addopts = [
     '--strict-config',
     '--strict-markers',
     '-ra',
+    '--doctest-modules',
     '--cov=tags_input',
     '--cov=showcase',
     '--cov-report=term-missing',

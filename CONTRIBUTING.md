@@ -3,26 +3,22 @@
 Bug reports, code and documentation contributions are welcome. Using the
 development version and reporting what breaks helps too.
 
+<!-- ppt-begin: reporting -->
 ## Reporting bugs
 
-Please include:
+Search the [existing issues](https://github.com/wolph/django-tags-input/issues) first, then open
+a [new issue](https://github.com/wolph/django-tags-input/issues/new/choose) with the bug report
+form. It asks for a reproduction, the real output and your versions, because
+those are needed to find the cause.
 
-- the Python and Django versions
-- the django-tags-input version
-- the relevant `TAGS_INPUT_MAPPINGS` entry and the model it points at
-- a minimal reproducible example, if possible
+Report a vulnerability privately instead, as described in
+[SECURITY.md](https://github.com/wolph/django-tags-input/blob/develop/SECURITY.md).
+<!-- ppt-end: reporting -->
 
-## Contributing code and docs
+Please include the relevant `TAGS_INPUT_MAPPINGS` entry and the model it
+points at.
 
-Browse the [existing issues](https://github.com/WoLpH/django-tags-input/issues)
-before starting on a feature or a fix. If your change alters behaviour or the
-public interface, open an issue first so the design can be discussed.
-
-When fixing a bug, start with a test that reproduces it. Pull requests need
-tests and documentation for the change. The project holds a strict 100% branch
-coverage bar and every type checker must stay clean.
-
-### Development environment
+## Setting up
 
 ```bash
 git clone git@github.com:<YOU>/django-tags-input.git
@@ -35,7 +31,7 @@ uv run lefthook install
 test, docs and dev tooling. `lefthook install` sets up the git hooks: Ruff and
 codespell run on commit, Ruff, mypy and a quick test run on push.
 
-### Running the checks
+## Running the tests
 
 The quick loop during development:
 
@@ -77,7 +73,10 @@ These tests run actual Django in Pyodide, including storage and reset checks.
 The `typing310` tox environment checks the oldest supported Python with
 compatible Django stubs. Default type-check environments use newer stubs.
 
-### The example project
+The project holds a strict 100% branch coverage bar and every type checker
+must stay clean.
+
+## The example project
 
 The test suite runs against the `example` project, which doubles as a demo:
 
@@ -90,7 +89,7 @@ uv run python example/manage.py runserver
 
 Log in to <http://localhost:8000/admin/> with `admin` / `admin`.
 
-### Capturing the documentation examples
+## Capturing the documentation examples
 
 Build the docs and serve the output on port 8779, then run the capture script
 in another terminal:
@@ -107,16 +106,45 @@ and a WebM recording under `docs/_static/`. Responsive review captures go to
 `docs/_build/visual/`. The native admin screenshots use the seeded showcase
 on localhost. The inline screenshot uses the regression project's fixtures.
 
+<!-- ppt-begin: formatting -->
 ## Automatic formatting
 
-Pull requests apply Ruff fixes before the lint check. With the autofix.ci
-app installed for this repository, those fixes are committed to the pull
-request branch, including forks. Findings Ruff cannot fix still fail CI.
-The CI lint job checks committed files on pushes. The separate autofix.ci
-workflow also runs on pushes to develop and master and can commit fixes.
+You don't have to spend time on formatting. On a pull request the autofix.ci
+app applies the fixes Ruff can make and commits them to your branch, also when
+you work from a fork. What Ruff can't fix still fails the lint check and needs
+your attention.
 
 Apply the same fixes locally with:
 
 ```console
 uvx --with tox-uv tox -e ruff-fix
 ```
+<!-- ppt-end: formatting -->
+
+<!-- ppt-begin: ai-use -->
+## AI use
+
+You can use AI tools, as long as you have read and understood every change you
+submit and answer review questions yourself. Say in one sentence which tool you
+used, what it did and what you checked. Pull requests and issues that an agent
+submits on its own aren't accepted.
+
+The full text is in
+[AI_POLICY.md](https://github.com/wolph/django-tags-input/blob/develop/AI_POLICY.md).
+<!-- ppt-end: ai-use -->
+
+<!-- ppt-begin: pull-requests -->
+## Pull requests
+
+1. Create your branch from `develop` and open the pull request against
+   `develop`.
+2. Keep it to one change. For a new feature or a change in behaviour, open an
+   issue first so the design can be discussed before you write the code.
+3. Add tests, and update the documentation if the behaviour changes. A bug fix
+   comes with a test that fails without the fix.
+4. Run the tests locally and list the commands in the pull request.
+
+If a question about your pull request stays open for 14 days, it closes
+automatically. Leave a comment when you have time to continue, and it can be
+reopened.
+<!-- ppt-end: pull-requests -->

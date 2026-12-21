@@ -15,8 +15,8 @@ preserve the selection order through form saves and reloads.
 [![Documentation build](https://img.shields.io/readthedocs/django-tags-input/latest?style=flat-square&labelColor=555)](https://django-tags-input.readthedocs.io/en/latest/)
 [![CodeQL on master](https://img.shields.io/github/actions/workflow/status/wolph/django-tags-input/codeql.yml?branch=master&label=CodeQL&style=flat-square&labelColor=555)](https://github.com/wolph/django-tags-input/actions/workflows/codeql.yml?query=branch%3Amaster)
 [Type checking: mypy, basedpyright and pyrefly](https://github.com/wolph/django-tags-input/blob/develop/pyproject.toml)
-[Linting and formatting: Ruff](https://github.com/wolph/django-tags-input/blob/develop/CONTRIBUTING.md#running-the-checks)
-[Package manager: uv](https://github.com/wolph/django-tags-input/blob/develop/CONTRIBUTING.md#development-environment)
+[Linting and formatting: Ruff](https://github.com/wolph/django-tags-input/blob/develop/CONTRIBUTING.md#running-the-tests)
+[Package manager: uv](https://github.com/wolph/django-tags-input/blob/develop/CONTRIBUTING.md#setting-up)
 
 [Live demo](https://django-tags-input.readthedocs.io/en/latest/playground.html)
 | [Documentation](https://django-tags-input.readthedocs.io/en/latest/)
